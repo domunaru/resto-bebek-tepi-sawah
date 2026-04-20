@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebek Tepi Sawah - Restoran Bebek Crispy & Masakan Khas Bali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941F;
+            --dark: #1A1A1A;
+            --darker: #0F0F0F;
+            --light: #F5F5DC;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--darker);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand { font-family: 'Playfair Display', serif; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-brand .brand-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--dark) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600 !important;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.3rem;
+            color: var(--light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-content .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--white);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--dark);
+        }
+
+        /* Section Styles */
+        section { padding: 5rem 5%; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .section-header p {
+            color: #aaa;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about { background: var(--dark); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img { transform: scale(1.05); }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-item i {
+            color: var(--gold);
+            font-size: 1.5rem;
+            width: 40px;
+        }
+
+        /* Menu Section */
+        .menu { background: var(--darker); }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--dark);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .menu-card-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-image img { transform: scale(1.1); }
+
+        .menu-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .menu-card-content { padding: 1.5rem; }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-card h3 {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card .price {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .menu-card p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Location Section */
+        .location { background: var(--dark); }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .map-container {
+            background: #2a2a2a;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 450px;
+            position: relative;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            color: var(--gold);
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .info-item i {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+
+        .info-item div strong {
+            color: var(--white);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item div p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .direction-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery { background: var(--darker); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-overlay i {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        /* Testimonials */
+        .testimonials { background: var(--dark); }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--darker);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-card p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .author-info .stars {
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: #888;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--darker);
+                flex-direction: column;
+                padding: 2rem;
+                transition: right 0.3s;
+            }
+
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+
+            .hero-content h1 { font-size: 2.8rem; }
+
+            .about-grid,
+            .location-grid { grid-template-columns: 1fr; }
+
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .features { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 2rem;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--dark-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-utensils" style="color: var(--gold); font-size: 1.8rem;"></i>
+            <span class="brand-text">Bebek Tepi Sawah</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#lokasi">Lokasi</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#menu" class="nav-cta">Pesan Sekarang</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <h1>Bebek Tepi Sawah</h1>
+            <p class="tagline">Autentik Bebek Crispy dengan Sentuhan Khas Bali</p>
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>PQ5X+9M Cilandak Bar., Jakarta Selatan</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Lihat Menu</a>
+                <a href="https://maps.google.com/?q=PQ5X%2B9M+Cilandak+Bar" target="_blank" class="btn-secondary">
+                    <i class="fas fa-directions"></i> Petunjuk Arah
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="tentang">
+        <div class="section-header fade-in">
+            <h2>Tentang Kami</h2>
+            <p>Menggabungkan cita rasa tradisional Bali dengan kenyamanan modern</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Restoran">
+            </div>
+            <div class="about-content fade-in">
+                <h3>Pengalaman Kuliner Bali di Jakarta</h3>
+                <p>Bebek Tepi Sawah hadir membawa nuansa Ubud ke tengah kota Jakarta. Kami menyajikan bebek crispy legendaris yang digoreng dengan bumbu rahasia warisan turun-temurun.</p>
+                <p>Setiap hidangan disajikan dengan sambal matah khas Bali, lawar, dan plecing kangkung yang autentik.</p>
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-fire"></i>
+                        <span>Dipanggang & Digoreng Tradisional</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <span>Bumbu Alami & Segar</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-award"></i>
+                        <span>Resep Warisan Turun Temurun</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-home"></i>
+                        <span>Suasana Ubud yang Nyaman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header fade-in">
+            <h2>Menu Unggulan</h2>
+            <p>Pilih dari berbagai hidangan khas kami yang disiapkan dengan penuh cinta</p>
+        </div>
+        
+        <div class="menu-tabs fade-in">
+            <button class="tab-btn active" onclick="filterMenu('all')">Semua</button>
+            <button class="tab-btn" onclick="filterMenu('bebek')">Bebek</button>
+            <button class="tab-btn" onclick="filterMenu('seafood')">Seafood</button>
+            <button class="tab-btn" onclick="filterMenu('ayam')">Ayam</button>
+            <button class="tab-btn" onclick="filterMenu('minuman')">Minuman</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Bebek Items -->
+            <div class="menu-card fade-in" data-category="bebek">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media-cdn.tripadvisor.com/2e5c2bc42cf10fd97352af1658dc68031668b310.jpg" alt="Bebek Crispy">
+                    <span class="menu-badge">Best Seller</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Bebek Crispy</h3>
+                        <span class="price">Rp 85.000</span>
+                    </div>
+                    <p>Bebek goreng crispy dengan bumbu special, nasi putih, sambal matah, dan sayur urap.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="bebek">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/b27219baa9b26eb0a4f0bf3e4401d10ae5a2729a.jpg" alt="Bebek Bakar">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Bebek Bakar</h3>
+                        <span class="price">Rp 90.000</span>
+                    </div>
+                    <p>Bebek bakar dengan bumbu kecap manis pedas, sambal terasi dan lalapan segar.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="bebek">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/ad77abc46c9afb005fad225727521fc3e34c4ab0.jpg" alt="Bebek Betutu">
+                    <span class="menu-badge">Favorit</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Bebek Betutu</h3>
+                        <span class="price">Rp 95.000</span>
+                    </div>
+                    <p>Bebek khas Bali dimasak dengan bumbu base genep (rempah lengkap) selama berjam-jam.</p>
+                </div>
+            </div>
+
+            <!-- Seafood Items -->
+            <div class="menu-card fade-in" data-category="seafood">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/asianinspirations.com.au/e1e7d1bbef4f1ac0052d002de7fd872f00c5cd44.png" alt="Ikan Bakar Jimbaran">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Ikan Bakar Jimbaran</h3>
+                        <span class="price">Rp 75.000</span>
+                    </div>
+                    <p>Ikan bakar dengan bumbu Jimbaran khas, disajikan dengan sambal matah.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="seafood">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.chilipeppermadness.com/443eb4654e9baf8e643f2d54c0b2482e9eebcd9d.jpg" alt="Udang Sambal Matah">
+                    <span class="menu-badge">Baru</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Udang Sambal Matah</h3>
+                        <span class="price">Rp 80.000</span>
+                    </div>
+                    <p>Udang goreng tepung disiram dengan sambal matah segar yang aromatik.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="seafood">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cumi Goreng Tepung">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Cumi Goreng Tepung</h3>
+                        <span class="price">Rp 65.000</span>
+                    </div>
+                    <p>Cumi segar digoreng tepung renyah dengan saus tartar dan sambal.</p>
+                </div>
+            </div>
+
+            <!-- Ayam Items -->
+            <div class="menu-card fade-in" data-category="ayam">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/muchbutter.com/e279da79f51eb1f4015cbd6e410be674752bf2a0.jpg" alt="Ayam Betutu">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Ayam Betutu</h3>
+                        <span class="price">Rp 70.000</span>
+                    </div>
+                    <p>Ayam khas Bali dengan bumbu base genep, dimasak dengan teknik tradisional.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="ayam">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ayam Bakar Taliwang">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Ayam Bakar Taliwang</h3>
+                        <span class="price">Rp 65.000</span>
+                    </div>
+                    <p>Ayam bakar dengan bumbu khas Lombok yang pedas dan gurih.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="ayam">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Ayam Crispy">
+                    <span class="menu-badge">Best Seller</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Ayam Crispy</h3>
+                        <span class="price">Rp 60.000</span>
+                    </div>
+                    <p>Ayam goreng crispy dengan bumbu special, sambal terasi dan lalapan.</p>
+                </div>
+            </div>
+
+            <!-- Minuman Items -->
+            <div class="menu-card fade-in" data-category="minuman">
+                <div class="menu-card-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/cb27efa7b3910bf3c4c10ac59bca0d27162afca0.jpg" alt="Es Kelapa Muda">
+                    <span class="menu-badge">Segar</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Es Kelapa Muda</h3>
+                        <span class="price">Rp 25.000</span>
+                    </div>
+                    <p>Air kelapa muda segar dengan daging kelapa dan es batu.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="minuman">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wedang Jahe">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Wedang Jahe</h3>
+                        <span class="price">Rp 20.000</span>
+                    </div>
+                    <p>Minuman hangat jahe dengan gula merah dan rempah.</p>
+                </div>
+            </div>
+
+            <div class="menu-card fade-in" data-category="minuman">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Es Jeruk Kelapa">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Es Jeruk Kelapa</h3>
+                        <span class="price">Rp 22.000</span>
+                    </div>
+                    <p>Perpaduan segar jeruk peras dan air kelapa muda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="lokasi">
+        <div class="section-header fade-in">
+            <h2>Lokasi Kami</h2>
+            <p>Kunjungi kami dan rasakan sensasi kuliner Bali di Jakarta</p>
+        </div>
+        <div class="location-grid">
+            <div class="map-container fade-in">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3 style="color: var(--white); margin-bottom: 0.5rem;">Google Maps</h3>
+                    <p style="color: #888;">PQ5X+9M Cilandak Bar., Jakarta Selatan</p>
+                    <a href="https://maps.google.com/?q=PQ5X%2B9M+Cilandak+Bar" target="_blank" class="btn-primary direction-btn" style="margin-top: 1.5rem;">
+                        <i class="fas fa-external-link-alt"></i> Buka di Google Maps
+                    </a>
+                </div>
+            </div>
+            <div class="location-info fade-in">
+                <h3>Informasi Lokasi</h3>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Alamat Lengkap</strong>
+                        <p>PQ5X+9M Cilandak Bar., Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Jam Operasional</strong>
+                        <p>Senin - Minggu: 10.00 - 22.00 WIB<br>
+                        Weekend & Hari Libur: 10.00 - 23.00 WIB</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Reservasi & Delivery</strong>
+                        <p>Telepon: (021) 2904 2517<br>
+                        WhatsApp: 0812-3456-7890</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-parking"></i>
+                    <div>
+                        <strong>Fasilitas</strong>
+                        <p>Parkir Luas, Area Indoor & Outdoor, Ruang VIP, WiFi Gratis</p>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=PQ5X%2B9M+Cilandak+Bar" target="_blank" class="btn-primary direction-btn">
+                    <i class="fas fa-directions"></i> Dapatkan Petunjuk Arah
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeri">
+        <div class="section-header fade-in">
+            <h2>Galeri</h2>
+            <p>Suasana dan hidangan istimewa kami</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/media-cdn.tripadvisor.com/2e5c2bc42cf10fd97352af1658dc68031668b310.jpg" alt="Bebek Crispy">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/b27219baa9b26eb0a4f0bf3e4401d10ae5a2729a.jpg" alt="Bebek Bakar">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/asianinspirations.com.au/e1e7d1bbef4f1ac0052d002de7fd872f00c5cd44.png" alt="Ikan Bakar">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.chilipeppermadness.com/443eb4654e9baf8e643f2d54c0b2482e9eebcd9d.jpg" alt="Udang">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/muchbutter.com/e279da79f51eb1f4015cbd6e410be674752bf2a0.jpg" alt="Ayam">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/cb27efa7b3910bf3c4c10ac59bca0d27162afca0.jpg" alt="Es Kelapa">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/assets.tmecosys.com/95ac6b58507ad855d7202bde5af758351e4e559e.jpg" alt="Sambal Matah">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Interior">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header fade-in">
+            <h2>Testimoni Pelanggan</h2>
+            <p>Apa kata mereka tentang Bebek Tepi Sawah</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card fade-in">
+                <p>Bebek crispynya benar-benar juara! Kulitnya renyah banget dan dagingnya tetap juicy. Sambal matahnya juga autentik rasanya seperti di Bali.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AR</div>
+                    <div class="author-info">
+                        <h4>Andi Raharjo</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p>Suasana restorannya sangat nyaman dengan vibes Ubud. Pelayanannya ramah dan cepat. Recommended untuk family dinner!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <h4>Siti Muliani</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p>Saya sudah beberapa kali kesini dan kualitasnya konsisten. Bebek betutunya wajib dicoba! Parkirnya juga luas.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">BW</div>
+                    <div class="author-info">
+                        <h4>Budi Wijaya</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Bebek Tepi Sawah</h3>
+                <p>Restoran bebek crispy dan masakan khas Bali dengan suasana Ubud yang nyaman di tengah kota Jakarta.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#menu">Bebek Crispy</a></li>
+                    <li><a href="#menu">Bebek Bakar</a></li>
+                    <li><a href="#menu">Seafood</a></li>
+                    <li><a href="#menu">Minuman</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Tautan</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                    <li><a href="#lokasi">Lokasi</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="tel:02129042517">(021) 2904 2517</a></li>
+                    <li><a href="mailto:info@bebektepisawah.id">info@bebektepisawah.id</a></li>
+                    <li><a href="#">Reservasi Online</a></li>
+                    <li><a href="#">Delivery Order</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bebek Tepi Sawah. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--gold);"></i> for food lovers</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+                navbar.style.padding = '0.8rem 5%';
+            } else {
+                navbar.style.boxShadow = 'none';
+                navbar.style.padding = '1rem 5%';
+            }
+        });
+
+        // Menu Filter
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
